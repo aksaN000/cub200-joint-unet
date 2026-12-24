@@ -1,0 +1,38 @@
+# assistant and editor files
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.vscode/
+.idea/
+
+# planning notes stay outside the repo
+PLAN.md
+RESEARCH_PROMPT.md
+*.local.md
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# data, caches and weights
+data/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.tgz
+*.tar
+*.tar.gz
+*.zip
+runs/
+wandb/
+
+# secrets
+.env
+.env.*
