@@ -1,0 +1,594 @@
+Input Notebook:  experiments_b3.ipynb
+Output Notebook: out_experiments_b3.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing notebook with kernel: cub-seg
+Executing Cell 1---------------------------------------
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+torch 2.11.0+cu128 | device: cuda NVIDIA GeForce RTX 5090
+
+CUB_200_2011.tgz: md5 OK
+segmentations.tgz: md5 OK
+images: 11788 | masks: 11788
+11788 images, 200 classes
+is_train
+train    5994
+test     5794
+train images per class: min 29 | max 30 | mean 29.97
+test images per class:  min 11 | max 30 | mean 28.97
+
+<Figure size 1400x350 with 1 Axes>
+fewest training images: artic tern, bank swallow, common raven, house wren, nelson sharp tailed sparrow
+
+     width  height  aspect
+min  121.0   120.0    0.38
+50%  500.0   375.0    1.33
+max  500.0   500.0    3.60
+colour modes: {'RGB': 11780, 'L': 8}
+
+<Figure size 1300x300 with 3 Axes>
+grey values present: [0, 51, 102, 153, 204, 255]
+ value  share of pixels (%)
+     0               83.950
+    51                2.221
+   102                0.912
+   153                0.829
+   204                1.683
+   255               10.404
+
+<Figure size 700x300 with 1 Axes>
+ threshold (bird if value >)  mean IoU with threshold 128  mean bird area (%)
+                           0                       0.8039               16.43
+                          51                       0.9266               14.16
+                         102                       1.0000               13.23
+                         153                       0.9283               12.38
+                         204                       0.7970               10.72
+
+bird area (% of image): min 1.0 | median 11.6 | max 73.5
+masks with one region: 8884
+masks with several regions: 2904
+masks whose second region is at least 20% of the largest: 118
+empty masks: 0
+
+<Figure size 700x300 with 1 Axes>
+<Figure size 1100x1000 with 9 Axes>
+<Figure size 1500x380 with 4 Axes>
+split
+test     5794
+train    5394
+val       600
+original (335, 500, 3) -> letterboxed (384, 384, 3) (384, 384) | mask values [0, 1]
+scale 0.7680, top 63, left 0, resized to 257 x 384
+384px cache: images (11788, 384, 384, 3), masks (11788, 384, 384), 6.95 GB on disk
+256px cache: images (11788, 256, 256, 3), masks (11788, 256, 256), 3.09 GB on disk
+
+<Figure size 1200x400 with 3 Axes>
+bird area before vs after resizing: mean absolute difference 0.010 percentage points
+
+CUB train mean [0.4856 0.4996 0.4331] std [0.2263 0.2221 0.2616]
+ImageNet  mean [0.485 0.456 0.406] std [0.229 0.224 0.225]
+
+<Figure size 1800x300 with 7 Axes>
+mask values after augmentation: [0.0, 1.0]
+training photos: 5394 | factor K = 5 | samples per epoch: 26970
+each photo appears 5 times per epoch
+augmenting a batch of 16 at 384 px: 0.5 ms
+reading a random batch of 16 at 384 px from the cache: 1.6 ms
+
+channels [64, 256, 512, 1024, 2048] | reductions [2, 4, 8, 16, 32]
+pretrained normalisation (0.485, 0.456, 0.406) (0.229, 0.224, 0.225)
+map shapes for one 384 x 384 photo: [(64, 192, 192), (256, 96, 96), (512, 48, 48), (1024, 24, 24), (2048, 12, 12)]
+
+A1: mask (2, 1, 256, 256), classes (2, 200), 31.45 M parameters, 0 gates
+
+A2: mask (2, 1, 256, 256), classes (2, 200), 32.48 M parameters, 3 gates
+
+B1: mask (2, 1, 384, 384), classes (2, 200), 31.29 M parameters, 0 gates
+
+B2: mask (2, 1, 384, 384), classes (2, 200), 35.17 M parameters, 3 gates
+
+                    layer        type       input      output  params      flops
+  encoder.stages.0.body.0      Conv2d   3x256x256  64x256x256    1728  113246208
+  encoder.stages.0.body.1 BatchNorm2d  64x256x256  64x256x256     128          0
+  encoder.stages.0.body.3      Conv2d  64x256x256  64x256x256   36864 2415919104
+  encoder.stages.0.body.4 BatchNorm2d  64x256x256  64x256x256     128          0
+       encoder.stages.1.0   MaxPool2d  64x256x256  64x128x128       0          0
+encoder.stages.1.1.body.0      Conv2d  64x128x128 128x128x128   73728 1207959552
+encoder.stages.1.1.body.1 BatchNorm2d 128x128x128 128x128x128     256          0
+encoder.stages.1.1.body.3      Conv2d 128x128x128 128x128x128  147456 2415919104
+
+                     output      params    flops
+layer                                           
+encoder.stages   1024x16x16  18,847,168  17.02 G
+ups.0             512x32x32   9,177,600   7.78 G
+ups.1             256x64x64   2,295,040   7.78 G
+ups.2           128x128x128     574,080   7.78 G
+ups.3            64x256x256     143,680   7.78 G
+out               1x256x256          65   0.00 G
+head.fc                 200     409,800   0.00 G
+total                        31,447,433  48.17 G
+
+model  input  encoder params (M)  total params (M)  GFLOPs
+   A1    256               18.85             31.45   48.17
+   A2    256               18.85             32.48   48.77
+   B1    384               23.51             31.29   20.77
+   B2    384               23.51             35.17   21.91
+dice, perfect: 0.0 | inverted: 0.9846
+cross-entropy with equal scores: 5.2983 | ln 200 = 5.2983
+
+TP, FP, FN, TN: [4, 4, 4, 4]
+{'miou': np.float64(0.333), 'fg_iou': np.float64(0.333), 'bg_iou': np.float64(0.333), 'fg_iou_per_photo': np.float64(0.333)}
+{'top1': 0.5, 'top5': 1.0, 'precision': 0.3333333333333333, 'recall': 0.3333333333333333, 'f1': 0.3333333333333333}
+original sizes match the letterbox metadata for every photo
+A3: mask (1, 1, 256, 256), classes (1, 200), 21.50 M parameters, levels at strides [4, 8, 16] plus 3 pooled
+
+B3: mask (1, 1, 384, 384), classes (1, 200), 26.83 M parameters, levels at strides [4, 8, 16, 32] plus 2 pooled
+main notebook loaded; device cuda
+
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+Ending Cell 9------------------------------------------
+Executing Cell 10--------------------------------------
+Ending Cell 10-----------------------------------------
+Executing Cell 11--------------------------------------
+Ending Cell 11-----------------------------------------
+Executing Cell 12--------------------------------------
+Ending Cell 12-----------------------------------------
+Executing Cell 13--------------------------------------
+Ending Cell 13-----------------------------------------
+Executing Cell 14--------------------------------------
+Ending Cell 14-----------------------------------------
+Executing Cell 15--------------------------------------
+Ending Cell 15-----------------------------------------
+Executing Cell 16--------------------------------------
+Ending Cell 16-----------------------------------------
+Executing Cell 17--------------------------------------
+A3_s428 epoch  1 | train loss 5.184 top1 0.065 IoU 0.576 | val loss 4.570 top1 0.118 mIoU 0.845 | 1.1 min | best
+
+A3_s428 epoch  2 | train loss 3.748 top1 0.262 IoU 0.775 | val loss 3.719 top1 0.282 mIoU 0.880 | 0.9 min | best
+
+A3_s428 epoch  3 | train loss 2.907 top1 0.472 IoU 0.825 | val loss 3.517 top1 0.360 mIoU 0.896 | 0.9 min | best
+
+A3_s428 epoch  4 | train loss 2.346 top1 0.646 IoU 0.848 | val loss 3.178 top1 0.448 mIoU 0.910 | 0.9 min | best
+
+A3_s428 epoch  5 | train loss 1.940 top1 0.781 IoU 0.862 | val loss 2.869 top1 0.508 mIoU 0.916 | 0.9 min | best
+
+A3_s428 epoch  6 | train loss 1.656 top1 0.876 IoU 0.873 | val loss 2.784 top1 0.542 mIoU 0.922 | 0.9 min | best
+
+A3_s428 epoch  7 | train loss 1.480 top1 0.930 IoU 0.879 | val loss 2.695 top1 0.563 mIoU 0.922 | 0.9 min | best
+
+A3_s428 epoch  8 | train loss 1.373 top1 0.957 IoU 0.886 | val loss 2.703 top1 0.557 mIoU 0.927 | 0.9 min
+
+A3_s428 epoch  9 | train loss 1.289 top1 0.976 IoU 0.893 | val loss 2.597 top1 0.588 mIoU 0.922 | 0.9 min | best
+
+A3_s428 epoch 10 | train loss 1.235 top1 0.985 IoU 0.899 | val loss 2.508 top1 0.600 mIoU 0.934 | 0.9 min | best
+
+A3_s428 epoch 11 | train loss 1.193 top1 0.990 IoU 0.902 | val loss 2.479 top1 0.598 mIoU 0.937 | 0.9 min | best
+
+A3_s428 epoch 12 | train loss 1.162 top1 0.993 IoU 0.906 | val loss 2.465 top1 0.640 mIoU 0.933 | 0.9 min | best
+
+A3_s428 epoch 13 | train loss 1.132 top1 0.995 IoU 0.911 | val loss 2.411 top1 0.647 mIoU 0.936 | 0.9 min | best
+
+A3_s428 epoch 14 | train loss 1.103 top1 0.997 IoU 0.914 | val loss 2.401 top1 0.650 mIoU 0.938 | 0.9 min | best
+
+A3_s428 epoch 15 | train loss 1.081 top1 0.998 IoU 0.918 | val loss 2.346 top1 0.682 mIoU 0.940 | 0.9 min | best
+
+A3_s428 epoch 16 | train loss 1.062 top1 0.999 IoU 0.921 | val loss 2.401 top1 0.670 mIoU 0.940 | 0.9 min
+
+A3_s428 epoch 17 | train loss 1.045 top1 0.999 IoU 0.923 | val loss 2.409 top1 0.655 mIoU 0.941 | 0.9 min
+
+A3_s428 epoch 18 | train loss 1.026 top1 0.999 IoU 0.928 | val loss 2.403 top1 0.670 mIoU 0.944 | 0.9 min
+
+A3_s428 epoch 19 | train loss 1.017 top1 0.999 IoU 0.929 | val loss 2.397 top1 0.678 mIoU 0.942 | 0.9 min
+
+A3_s428 {'minutes': 18.1156, 'val top-1': 0.6817, 'val mIoU': np.float64(0.9396), 'test top-1': 0.669}
+
+B3_s428 epoch  1 | train loss 3.729 top1 0.508 IoU 0.848 | val loss 2.427 top1 0.638 mIoU 0.941 | 1.0 min | best | encoder frozen
+
+B3_s428 epoch  2 | train loss 1.593 top1 0.894 IoU 0.909 | val loss 1.815 top1 0.773 mIoU 0.952 | 1.3 min | best
+
+B3_s428 epoch  3 | train loss 1.189 top1 0.988 IoU 0.922 | val loss 1.763 top1 0.775 mIoU 0.955 | 1.3 min | best
+
+B3_s428 epoch  4 | train loss 1.110 top1 0.996 IoU 0.928 | val loss 1.768 top1 0.795 mIoU 0.956 | 1.2 min
+
+B3_s428 epoch  5 | train loss 1.069 top1 0.998 IoU 0.931 | val loss 1.752 top1 0.798 mIoU 0.956 | 1.3 min | best
+
+B3_s428 epoch  6 | train loss 1.044 top1 0.998 IoU 0.935 | val loss 1.752 top1 0.813 mIoU 0.958 | 1.3 min
+
+B3_s428 epoch  7 | train loss 1.025 top1 0.999 IoU 0.938 | val loss 1.746 top1 0.813 mIoU 0.958 | 1.3 min | best
+
+B3_s428 epoch  8 | train loss 1.010 top1 0.999 IoU 0.941 | val loss 1.769 top1 0.810 mIoU 0.959 | 1.2 min
+
+B3_s428 epoch  9 | train loss 0.999 top1 0.999 IoU 0.943 | val loss 1.745 top1 0.822 mIoU 0.959 | 1.2 min | best
+
+B3_s428 epoch 10 | train loss 0.990 top1 1.000 IoU 0.945 | val loss 1.749 top1 0.827 mIoU 0.959 | 1.2 min
+
+B3_s428 epoch 11 | train loss 0.986 top1 1.000 IoU 0.946 | val loss 1.751 top1 0.820 mIoU 0.959 | 1.2 min
+
+B3_s428 epoch 12 | train loss 0.985 top1 1.000 IoU 0.946 | val loss 1.751 top1 0.818 mIoU 0.959 | 1.3 min
+
+B3_s428 {'minutes': 14.7799, 'val top-1': 0.8217, 'val mIoU': np.float64(0.9589), 'test top-1': 0.8279}
+
+A3_s429 epoch  1 | train loss 5.161 top1 0.065 IoU 0.579 | val loss 4.607 top1 0.115 mIoU 0.839 | 0.9 min | best
+
+A3_s429 epoch  2 | train loss 3.690 top1 0.282 IoU 0.776 | val loss 3.540 top1 0.325 mIoU 0.882 | 0.9 min | best
+
+A3_s429 epoch  3 | train loss 2.866 top1 0.485 IoU 0.826 | val loss 3.420 top1 0.397 mIoU 0.891 | 0.9 min | best
+
+A3_s429 epoch  4 | train loss 2.320 top1 0.657 IoU 0.846 | val loss 3.182 top1 0.432 mIoU 0.904 | 0.9 min | best
+
+A3_s429 epoch  5 | train loss 1.922 top1 0.784 IoU 0.863 | val loss 2.761 top1 0.527 mIoU 0.921 | 0.9 min | best
+
+A3_s429 epoch  6 | train loss 1.644 top1 0.880 IoU 0.873 | val loss 2.749 top1 0.532 mIoU 0.921 | 0.9 min | best
+
+A3_s429 epoch  7 | train loss 1.477 top1 0.929 IoU 0.880 | val loss 2.656 top1 0.570 mIoU 0.923 | 0.9 min | best
+
+A3_s429 epoch  8 | train loss 1.361 top1 0.959 IoU 0.888 | val loss 2.628 top1 0.547 mIoU 0.928 | 0.9 min | best
+
+A3_s429 epoch  9 | train loss 1.278 top1 0.978 IoU 0.894 | val loss 2.605 top1 0.590 mIoU 0.931 | 0.9 min | best
+
+A3_s429 epoch 10 | train loss 1.229 top1 0.984 IoU 0.899 | val loss 2.478 top1 0.603 mIoU 0.933 | 0.9 min | best
+
+A3_s429 epoch 11 | train loss 1.191 top1 0.990 IoU 0.902 | val loss 2.480 top1 0.620 mIoU 0.935 | 0.9 min
+
+A3_s429 epoch 12 | train loss 1.152 top1 0.994 IoU 0.906 | val loss 2.462 top1 0.623 mIoU 0.938 | 0.9 min | best
+
+A3_s429 epoch 13 | train loss 1.128 top1 0.994 IoU 0.912 | val loss 2.492 top1 0.617 mIoU 0.935 | 0.9 min
+
+A3_s429 epoch 14 | train loss 1.104 top1 0.996 IoU 0.915 | val loss 2.376 top1 0.630 mIoU 0.940 | 0.9 min | best
+
+A3_s429 epoch 15 | train loss 1.077 top1 0.998 IoU 0.919 | val loss 2.367 top1 0.643 mIoU 0.941 | 0.9 min | best
+
+A3_s429 epoch 16 | train loss 1.057 top1 0.999 IoU 0.922 | val loss 2.377 top1 0.667 mIoU 0.943 | 0.9 min
+
+A3_s429 epoch 17 | train loss 1.040 top1 0.999 IoU 0.925 | val loss 2.362 top1 0.678 mIoU 0.943 | 0.9 min | best
+
+A3_s429 epoch 18 | train loss 1.026 top1 0.999 IoU 0.927 | val loss 2.366 top1 0.682 mIoU 0.944 | 0.9 min
+
+A3_s429 epoch 19 | train loss 1.013 top1 1.000 IoU 0.930 | val loss 2.361 top1 0.690 mIoU 0.944 | 0.9 min | best
+
+A3_s429 epoch 20 | train loss 1.001 top1 1.000 IoU 0.932 | val loss 2.359 top1 0.700 mIoU 0.947 | 0.9 min | best
+
+A3_s429 epoch 21 | train loss 0.994 top1 1.000 IoU 0.933 | val loss 2.361 top1 0.690 mIoU 0.946 | 0.9 min
+
+A3_s429 epoch 22 | train loss 0.990 top1 0.999 IoU 0.934 | val loss 2.374 top1 0.697 mIoU 0.945 | 0.9 min
+
+A3_s429 epoch 23 | train loss 0.985 top1 1.000 IoU 0.935 | val loss 2.385 top1 0.698 mIoU 0.945 | 0.9 min
+
+A3_s429 epoch 24 | train loss 0.981 top1 1.000 IoU 0.936 | val loss 2.350 top1 0.695 mIoU 0.946 | 0.9 min | best
+
+A3_s429 epoch 25 | train loss 0.981 top1 0.999 IoU 0.936 | val loss 2.372 top1 0.702 mIoU 0.946 | 0.9 min
+
+A3_s429 {'minutes': 23.6768, 'val top-1': 0.695, 'val mIoU': np.float64(0.9458), 'test top-1': 0.718}
+
+B3_s429 epoch  1 | train loss 3.735 top1 0.507 IoU 0.833 | val loss 2.417 top1 0.633 mIoU 0.944 | 0.8 min | best | encoder frozen
+
+B3_s429 epoch  2 | train loss 1.587 top1 0.895 IoU 0.909 | val loss 1.785 top1 0.792 mIoU 0.951 | 1.2 min | best
+
+B3_s429 epoch  3 | train loss 1.188 top1 0.988 IoU 0.922 | val loss 1.767 top1 0.788 mIoU 0.954 | 1.2 min | best
+
+B3_s429 epoch  4 | train loss 1.108 top1 0.996 IoU 0.928 | val loss 1.765 top1 0.808 mIoU 0.956 | 1.2 min | best
+
+B3_s429 epoch  5 | train loss 1.067 top1 0.998 IoU 0.931 | val loss 1.734 top1 0.807 mIoU 0.956 | 1.2 min | best
+
+B3_s429 epoch  6 | train loss 1.044 top1 0.999 IoU 0.935 | val loss 1.760 top1 0.815 mIoU 0.957 | 1.2 min
+
+B3_s429 epoch  7 | train loss 1.025 top1 0.999 IoU 0.938 | val loss 1.744 top1 0.837 mIoU 0.958 | 1.2 min
+
+B3_s429 epoch  8 | train loss 1.010 top1 0.999 IoU 0.940 | val loss 1.746 top1 0.830 mIoU 0.958 | 1.2 min
+
+B3_s429 {'minutes': 9.6257, 'val top-1': 0.8067, 'val mIoU': np.float64(0.9559), 'test top-1': 0.8095}
+
+A1_s429 epoch  1 | train loss 5.521 top1 0.047 IoU 0.459 | val loss 4.872 top1 0.082 mIoU 0.769 | 1.5 min | best
+
+A1_s429 epoch  2 | train loss 4.128 top1 0.215 IoU 0.650 | val loss 3.942 top1 0.262 mIoU 0.826 | 1.5 min | best
+
+A1_s429 epoch  3 | train loss 3.193 top1 0.425 IoU 0.729 | val loss 3.587 top1 0.358 mIoU 0.859 | 1.5 min | best
+
+A1_s429 epoch  4 | train loss 2.515 top1 0.621 IoU 0.771 | val loss 3.451 top1 0.402 mIoU 0.849 | 1.5 min | best
+
+A1_s429 epoch  5 | train loss 2.055 top1 0.762 IoU 0.801 | val loss 2.981 top1 0.468 mIoU 0.885 | 1.5 min | best
+
+A1_s429 epoch  6 | train loss 1.740 top1 0.867 IoU 0.822 | val loss 2.775 top1 0.542 mIoU 0.895 | 1.5 min | best
+
+A1_s429 epoch  7 | train loss 1.547 top1 0.923 IoU 0.839 | val loss 2.568 top1 0.600 mIoU 0.900 | 1.5 min | best
+
+A1_s429 epoch  8 | train loss 1.413 top1 0.958 IoU 0.852 | val loss 2.663 top1 0.573 mIoU 0.901 | 1.5 min
+
+A1_s429 epoch  9 | train loss 1.323 top1 0.974 IoU 0.865 | val loss 2.587 top1 0.590 mIoU 0.907 | 1.5 min
+
+A1_s429 epoch 10 | train loss 1.263 top1 0.982 IoU 0.876 | val loss 2.558 top1 0.608 mIoU 0.912 | 1.5 min | best
+
+A1_s429 epoch 11 | train loss 1.213 top1 0.989 IoU 0.885 | val loss 2.535 top1 0.623 mIoU 0.914 | 1.5 min | best
+
+A1_s429 epoch 12 | train loss 1.171 top1 0.993 IoU 0.894 | val loss 2.447 top1 0.645 mIoU 0.913 | 1.5 min | best
+
+A1_s429 epoch 13 | train loss 1.142 top1 0.995 IoU 0.899 | val loss 2.420 top1 0.663 mIoU 0.916 | 1.5 min | best
+
+A1_s429 epoch 14 | train loss 1.114 top1 0.997 IoU 0.906 | val loss 2.396 top1 0.643 mIoU 0.917 | 1.5 min | best
+
+A1_s429 epoch 15 | train loss 1.085 top1 0.997 IoU 0.913 | val loss 2.480 top1 0.648 mIoU 0.919 | 1.5 min
+
+A1_s429 epoch 16 | train loss 1.064 top1 0.998 IoU 0.918 | val loss 2.380 top1 0.688 mIoU 0.922 | 1.5 min | best
+
+A1_s429 epoch 17 | train loss 1.045 top1 0.999 IoU 0.923 | val loss 2.406 top1 0.675 mIoU 0.928 | 1.5 min
+
+A1_s429 epoch 18 | train loss 1.028 top1 0.999 IoU 0.927 | val loss 2.352 top1 0.703 mIoU 0.928 | 1.5 min | best
+
+A1_s429 epoch 19 | train loss 1.016 top1 1.000 IoU 0.930 | val loss 2.356 top1 0.703 mIoU 0.929 | 1.5 min
+
+A1_s429 epoch 20 | train loss 1.001 top1 1.000 IoU 0.932 | val loss 2.371 top1 0.708 mIoU 0.929 | 1.5 min
+
+A1_s429 epoch 21 | train loss 0.994 top1 1.000 IoU 0.935 | val loss 2.373 top1 0.700 mIoU 0.929 | 1.5 min
+
+A1_s429 epoch 22 | train loss 0.989 top1 0.999 IoU 0.936 | val loss 2.386 top1 0.700 mIoU 0.929 | 1.5 min
+
+A1_s429 {'minutes': 33.2429, 'val top-1': 0.7033, 'val mIoU': np.float64(0.9278), 'test top-1': 0.7018}
+
+Ending Cell 17-----------------------------------------
+Executing Cell 18--------------------------------------
+Ending Cell 18-----------------------------------------
+Executing Cell 19--------------------------------------
+                                  tag       stage  seed  epochs  minutes  \
+0                 B_resnet50_elr3e-05    encoders   428      12  15.6578   
+1                B_resnet50_elr0.0001    encoders   428      12  15.6332   
+2                B_resnet50_elr0.0003    encoders   428      12  15.6283   
+3            B_convnext_tiny_elr3e-05    encoders   428       5   4.9373   
+4           B_convnext_tiny_elr0.0001    encoders   428       5   4.6197   
+5           B_convnext_tiny_elr0.0003    encoders   428       5   4.6177   
+6          B_efficientnet_b3_elr3e-05    encoders   428      12  16.9299   
+7         B_efficientnet_b3_elr0.0001    encoders   428      12  16.5514   
+8         B_efficientnet_b3_elr0.0003    encoders   428      10  13.6916   
+9              B_densenet121_elr3e-05    encoders   428      12  18.3746   
+10            B_densenet121_elr0.0001    encoders   428      12  18.3058   
+11            B_densenet121_elr0.0003    encoders   428      12  18.3013   
+12   B_mobilenetv3_large_100_elr3e-05    encoders   428      12  11.0283   
+13  B_mobilenetv3_large_100_elr0.0001    encoders   428      12  10.7333   
+14  B_mobilenetv3_large_100_elr0.0003    encoders   428      12  10.7327   
+15                B_vgg16_bn_elr3e-05    encoders   428      12  27.9307   
+16               B_vgg16_bn_elr0.0001    encoders   428      11  25.3292   
+17               B_vgg16_bn_elr0.0003    encoders   428      12  27.7108   
+18   B_vit_small_patch16_384_elr3e-05    encoders   428       9   9.8140   
+19  B_vit_small_patch16_384_elr0.0001    encoders   428      12  13.1257   
+20  B_vit_small_patch16_384_elr0.0003    encoders   428      12  13.1470   
+21       F_vit_small_patch16_384_s428   finalists   428      12  13.1291   
+22       F_vit_small_patch16_384_s429   finalists   429      12  13.1272   
+23       F_vit_small_patch16_384_s430   finalists   430      12  13.1358   
+24               F_convnext_tiny_s428   finalists   428       5   4.6901   
+25               F_convnext_tiny_s429   finalists   429       6   5.7127   
+26               F_convnext_tiny_s430   finalists   430       5   4.6796   
+27                            B2_s429       seeds   429       8  10.3821   
+28                            B2_s430       seeds   430       9  11.7521   
+29                        AB_cls_only    ablation   428      12  14.3794   
+30                        AB_seg_only    ablation   428       9  10.6841   
+31                        AB_gap_only    ablation   428      12  14.3333   
+32                  AB_frozen_encoder    ablation   428      12   9.7186   
+33                          AB_lam0.5    ablation   428      10  11.8961   
+34                            AB_lam2    ablation   428      12  14.3642   
+35          OPT_sgd_nesterov_lr0.0001  optimisers   428       8   4.4701   
+36          OPT_sgd_nesterov_lr0.0003  optimisers   428       8   4.4232   
+37           OPT_sgd_nesterov_lr0.001  optimisers   428       8   4.4224   
+38           OPT_sgd_nesterov_lr0.003  optimisers   428       8   4.4216   
+39            OPT_sgd_nesterov_lr0.01  optimisers   428       8   4.4197   
+40                  OPT_adam_lr0.0001  optimisers   428       8   4.5430   
+41                  OPT_adam_lr0.0003  optimisers   428       8   4.5336   
+42                   OPT_adam_lr0.001  optimisers   428       8   4.5361   
+43                   OPT_adam_lr0.003  optimisers   428       8   4.5318   
+44                    OPT_adam_lr0.01  optimisers   428       8   4.5406   
+45                 OPT_adamw_lr0.0001  optimisers   428       8   4.5257   
+46                 OPT_adamw_lr0.0003  optimisers   428       8   4.5155   
+47                  OPT_adamw_lr0.001  optimisers   428       8   4.5252   
+48                  OPT_adamw_lr0.003  optimisers   428       8   4.5102   
+49                   OPT_adamw_lr0.01  optimisers   428       8   4.5252   
+50               OPT_rmsprop_lr0.0001  optimisers   428       8   4.5393   
+51               OPT_rmsprop_lr0.0003  optimisers   428       8   4.5369   
+52                OPT_rmsprop_lr0.001  optimisers   428       8   4.5493   
+53                OPT_rmsprop_lr0.003  optimisers   428       8   4.5489   
+54                 OPT_rmsprop_lr0.01  optimisers   428       8   2.0379   
+55                            A3_s428       bifpn   428      19  18.1156   
+56                            B3_s428       bifpn   428      12  14.7799   
+57                            A3_s429       bifpn   429      25  23.6768   
+58                            B3_s429       bifpn   429       8   9.6257   
+59                            A1_s429       bifpn   429      22  33.2429   
+
+    best val loss  val top-1  val top-5  val mIoU  params (M)  ...  \
+0          1.8053     0.8017     0.9350    0.9559     35.1723  ...   
+1          1.7587     0.8217     0.9467    0.9551     35.1723  ...   
+2          1.7136     0.8283     0.9550    0.9558     35.1723  ...   
+3          1.6247     0.8367     0.9617    0.9542     32.3875  ...   
+4          1.5884     0.8433     0.9567    0.9532     32.3875  ...   
+5          1.6759     0.8217     0.9533    0.9532     32.3875  ...   
+6          1.8868     0.7750     0.9267    0.9545     12.8704  ...   
+7          1.8132     0.8267     0.9350    0.9554     12.8704  ...   
+8          1.7456     0.8300     0.9517    0.9556     12.8704  ...   
+9          1.7599     0.8067     0.9333    0.9541     16.6357  ...   
+10         1.7017     0.8417     0.9450    0.9550     16.6357  ...   
+11         1.6741     0.8367     0.9567    0.9539     16.6357  ...   
+12         1.9490     0.7700     0.9083    0.9514      6.4997  ...   
+13         1.8818     0.8000     0.9200    0.9523      6.4997  ...   
+14         1.8391     0.8133     0.9350    0.9541      6.4997  ...   
+15         1.7983     0.8117     0.9367    0.9510     20.5573  ...   
+16         1.8061     0.8100     0.9450    0.9497     20.5573  ...   
+17         1.7610     0.8133     0.9583    0.9482     20.5573  ...   
+18         1.5335     0.8717     0.9550    0.9483     26.4232  ...   
+19         1.5511     0.8783     0.9633    0.9518     26.4232  ...   
+20         1.6514     0.8433     0.9567    0.9497     26.4232  ...   
+21         1.5331     0.8867     0.9650    0.9527     26.4232  ...   
+22         1.5547     0.8650     0.9583    0.9516     26.4232  ...   
+23         1.5427     0.8700     0.9683    0.9522     26.4232  ...   
+24         1.6063     0.8350     0.9600    0.9523     32.3875  ...   
+25         1.6051     0.8400     0.9667    0.9565     32.3875  ...   
+26         1.6282     0.8417     0.9567    0.9547     32.3875  ...   
+27         1.7449     0.8067     0.9400    0.9529     35.1723  ...   
+28         1.7474     0.8167     0.9383    0.9552     35.1723  ...   
+29         1.6450     0.8267     0.9450    0.3931     31.2875  ...   
+30         0.0745     0.0067     0.0317    0.9562     31.2875  ...   
+31         1.6892     0.8250     0.9467    0.9552     30.8779  ...   
+32         1.8728     0.7750     0.9517    0.9551     31.2875  ...   
+33         1.7111     0.8183     0.9433    0.9528     31.2875  ...   
+34         1.8249     0.8233     0.9467    0.9560     31.2875  ...   
+35         4.7192     0.2200     0.5450    0.8881     31.2875  ...   
+36         3.1967     0.4633     0.7783    0.9221     31.2875  ...   
+37         2.4369     0.6383     0.8817    0.9357     31.2875  ...   
+38         2.1655     0.7067     0.9167    0.9428     31.2875  ...   
+39         1.9946     0.7417     0.9117    0.9476     31.2875  ...   
+40         2.0389     0.7283     0.9250    0.9503     31.2875  ...   
+41         1.8717     0.7650     0.9233    0.9508     31.2875  ...   
+42         1.8413     0.7683     0.9317    0.9505     31.2875  ...   
+43         1.8453     0.7767     0.9333    0.9487     31.2875  ...   
+44         1.8160     0.7933     0.9333    0.9457     31.2875  ...   
+45         2.0337     0.7333     0.9317    0.9509     31.2875  ...   
+46         1.8782     0.7600     0.9217    0.9515     31.2875  ...   
+47         1.8973     0.7683     0.9217    0.9510     31.2875  ...   
+48         1.8793     0.7800     0.9250    0.9516     31.2875  ...   
+49         1.8468     0.7833     0.9333    0.9503     31.2875  ...   
+50         1.8314     0.7683     0.9350    0.9498     31.2875  ...   
+51         1.8212     0.7850     0.9233    0.9489     31.2875  ...   
+52         1.8595     0.7883     0.9233    0.9439     31.2875  ...   
+53         2.0341     0.7167     0.9033    0.9189     31.2875  ...   
+54        39.0214     0.3017     0.5533    0.8753     31.2875  ...   
+55         2.3457     0.6817     0.8500    0.9396     21.4973  ...   
+56         1.7446     0.8217     0.9467    0.9589     26.8302  ...   
+57         2.3495     0.6950     0.8817    0.9458     21.4973  ...   
+58         1.7345     0.8067     0.9383    0.9559     26.8302  ...   
+59         2.3525     0.7033     0.8667    0.9278     31.4474  ...   
+
+    test top-1 test top-5  test mIoU  test macro F1  lam  mask_pool  \
+0          NaN        NaN        NaN            NaN  NaN        NaN   
+1          NaN        NaN        NaN            NaN  NaN        NaN   
+2          NaN        NaN        NaN            NaN  NaN        NaN   
+3          NaN        NaN        NaN            NaN  NaN        NaN   
+4          NaN        NaN        NaN            NaN  NaN        NaN   
+5          NaN        NaN        NaN            NaN  NaN        NaN   
+6          NaN        NaN        NaN            NaN  NaN        NaN   
+7          NaN        NaN        NaN            NaN  NaN        NaN   
+8          NaN        NaN        NaN            NaN  NaN        NaN   
+9          NaN        NaN        NaN            NaN  NaN        NaN   
+10         NaN        NaN        NaN            NaN  NaN        NaN   
+11         NaN        NaN        NaN            NaN  NaN        NaN   
+12         NaN        NaN        NaN            NaN  NaN        NaN   
+13         NaN        NaN        NaN            NaN  NaN        NaN   
+14         NaN        NaN        NaN            NaN  NaN        NaN   
+15         NaN        NaN        NaN            NaN  NaN        NaN   
+16         NaN        NaN        NaN            NaN  NaN        NaN   
+17         NaN        NaN        NaN            NaN  NaN        NaN   
+18         NaN        NaN        NaN            NaN  NaN        NaN   
+19         NaN        NaN        NaN            NaN  NaN        NaN   
+20         NaN        NaN        NaN            NaN  NaN        NaN   
+21      0.8814     0.9717     0.9513         0.8806  NaN        NaN   
+22      0.8775     0.9691     0.9511         0.8759  NaN        NaN   
+23      0.8837     0.9720     0.9508         0.8828  NaN        NaN   
+24      0.8505     0.9676     0.9526         0.8506  NaN        NaN   
+25      0.8571     0.9619     0.9565         0.8554  NaN        NaN   
+26      0.8507     0.9636     0.9544         0.8511  NaN        NaN   
+27      0.8133     0.9518     0.9524         0.8148  NaN        NaN   
+28      0.8162     0.9506     0.9546         0.8180  NaN        NaN   
+29      0.8329     0.9534     0.4367         0.8334  0.0        NaN   
+30      0.0036     0.0254     0.9560         0.0014  NaN        NaN   
+31      0.8309     0.9550     0.9556         0.8314  NaN      False   
+32      0.7686     0.9474     0.9557         0.7705  NaN        NaN   
+33      0.8208     0.9496     0.9533         0.8214  0.5        NaN   
+34      0.8260     0.9515     0.9557         0.8259  2.0        NaN   
+35         NaN        NaN        NaN            NaN  NaN        NaN   
+36         NaN        NaN        NaN            NaN  NaN        NaN   
+37         NaN        NaN        NaN            NaN  NaN        NaN   
+38         NaN        NaN        NaN            NaN  NaN        NaN   
+39         NaN        NaN        NaN            NaN  NaN        NaN   
+40         NaN        NaN        NaN            NaN  NaN        NaN   
+41         NaN        NaN        NaN            NaN  NaN        NaN   
+42         NaN        NaN        NaN            NaN  NaN        NaN   
+43         NaN        NaN        NaN            NaN  NaN        NaN   
+44         NaN        NaN        NaN            NaN  NaN        NaN   
+45         NaN        NaN        NaN            NaN  NaN        NaN   
+46         NaN        NaN        NaN            NaN  NaN        NaN   
+47         NaN        NaN        NaN            NaN  NaN        NaN   
+48         NaN        NaN        NaN            NaN  NaN        NaN   
+49         NaN        NaN        NaN            NaN  NaN        NaN   
+50         NaN        NaN        NaN            NaN  NaN        NaN   
+51         NaN        NaN        NaN            NaN  NaN        NaN   
+52         NaN        NaN        NaN            NaN  NaN        NaN   
+53         NaN        NaN        NaN            NaN  NaN        NaN   
+54         NaN        NaN        NaN            NaN  NaN        NaN   
+55      0.6690     0.8571     0.9376         0.6691  NaN        NaN   
+56      0.8279     0.9529     0.9582         0.8271  NaN        NaN   
+57      0.7180     0.8795     0.9444         0.7166  NaN        NaN   
+58      0.8095     0.9479     0.9560         0.8107  NaN        NaN   
+59      0.7018     0.8761     0.9277         0.7027  NaN        NaN   
+
+    freeze_epochs     optimizer      lr decoder  
+0             NaN           NaN     NaN     NaN  
+1             NaN           NaN     NaN     NaN  
+2             NaN           NaN     NaN     NaN  
+3             NaN           NaN     NaN     NaN  
+4             NaN           NaN     NaN     NaN  
+5             NaN           NaN     NaN     NaN  
+6             NaN           NaN     NaN     NaN  
+7             NaN           NaN     NaN     NaN  
+8             NaN           NaN     NaN     NaN  
+9             NaN           NaN     NaN     NaN  
+10            NaN           NaN     NaN     NaN  
+11            NaN           NaN     NaN     NaN  
+12            NaN           NaN     NaN     NaN  
+13            NaN           NaN     NaN     NaN  
+14            NaN           NaN     NaN     NaN  
+15            NaN           NaN     NaN     NaN  
+16            NaN           NaN     NaN     NaN  
+17            NaN           NaN     NaN     NaN  
+18            NaN           NaN     NaN     NaN  
+19            NaN           NaN     NaN     NaN  
+20            NaN           NaN     NaN     NaN  
+21            NaN           NaN     NaN     NaN  
+22            NaN           NaN     NaN     NaN  
+23            NaN           NaN     NaN     NaN  
+24            NaN           NaN     NaN     NaN  
+25            NaN           NaN     NaN     NaN  
+26            NaN           NaN     NaN     NaN  
+27            NaN           NaN     NaN     NaN  
+28            NaN           NaN     NaN     NaN  
+29            NaN           NaN     NaN     NaN  
+30            NaN           NaN     NaN     NaN  
+31            NaN           NaN     NaN     NaN  
+32           12.0           NaN     NaN     NaN  
+33            NaN           NaN     NaN     NaN  
+34            NaN           NaN     NaN     NaN  
+35            NaN  sgd_nesterov  0.0001     NaN  
+36            NaN  sgd_nesterov  0.0003     NaN  
+37            NaN  sgd_nesterov  0.0010     NaN  
+38            NaN  sgd_nesterov  0.0030     NaN  
+39            NaN  sgd_nesterov  0.0100     NaN  
+40            NaN          adam  0.0001     NaN  
+41            NaN          adam  0.0003     NaN  
+42            NaN          adam  0.0010     NaN  
+43            NaN          adam  0.0030     NaN  
+44            NaN          adam  0.0100     NaN  
+45            NaN         adamw  0.0001     NaN  
+46            NaN         adamw  0.0003     NaN  
+47            NaN         adamw  0.0010     NaN  
+48            NaN         adamw  0.0030     NaN  
+49            NaN         adamw  0.0100     NaN  
+50            NaN       rmsprop  0.0001     NaN  
+51            NaN       rmsprop  0.0003     NaN  
+52            NaN       rmsprop  0.0010     NaN  
+53            NaN       rmsprop  0.0030     NaN  
+54            NaN       rmsprop  0.0100     NaN  
+55            NaN           NaN     NaN   bifpn  
+56            NaN           NaN     NaN   bifpn  
+57            NaN           NaN     NaN   bifpn  
+58            NaN           NaN     NaN   bifpn  
+59            NaN           NaN     NaN     NaN  
+
+[60 rows x 24 columns]
+Ending Cell 19-----------------------------------------
+B3_FINISHED Fri Dec 25 11:30:09 UTC 2026
