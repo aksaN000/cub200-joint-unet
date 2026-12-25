@@ -1,0 +1,14 @@
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+
+Copyright (c) 2026 Aksan Gony Alif
+
+The code, trained weights and results tables in this repository are licensed under
+CC BY-NC 4.0. You may share and adapt them for non-commercial purposes, provided you
+give appropriate credit, link to the licence and indicate if changes were made.
+
+Full licence text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+Exception: photos and masks from CUB-200-2011 that appear in figures or notebook
+outputs are not covered by this licence. They are the property of their owners and are
+shown under Caltech's terms for non-commercial research and educational use only.
+See the Licence section of README.md.
