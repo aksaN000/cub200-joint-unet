@@ -36,3 +36,6 @@ wandb/
 # secrets
 .env
 .env.*
+
+# old trial build
+_trial.ipynb
