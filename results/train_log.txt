@@ -1,0 +1,97 @@
+=== B1 started 2026-12-25 01:20
+B1 epoch  1 | train loss 4.086 top1 0.475 IoU 0.836 | val loss 2.390 top1 0.655 mIoU 0.942 | 4.5 min | best | encoder frozen
+B1 epoch  2 | train loss 1.616 top1 0.891 IoU 0.898 | val loss 1.809 top1 0.778 mIoU 0.949 | 6.9 min | best
+B1 epoch  3 | train loss 1.205 top1 0.987 IoU 0.917 | val loss 1.770 top1 0.795 mIoU 0.944 | 7.0 min | best
+B1 epoch  4 | train loss 1.121 top1 0.995 IoU 0.923 | val loss 1.766 top1 0.805 mIoU 0.950 | 6.9 min | best
+B1 epoch  5 | train loss 1.076 top1 0.998 IoU 0.928 | val loss 1.740 top1 0.803 mIoU 0.952 | 6.8 min | best
+B1 epoch  6 | train loss 1.051 top1 0.998 IoU 0.932 | val loss 1.754 top1 0.807 mIoU 0.954 | 6.8 min
+B1 epoch  7 | train loss 1.030 top1 0.999 IoU 0.935 | val loss 1.756 top1 0.805 mIoU 0.953 | 7.1 min
+B1 epoch  8 | train loss 1.015 top1 0.999 IoU 0.939 | val loss 1.764 top1 0.812 mIoU 0.955 | 7.1 min
+=== B1 finished 2026-12-25 02:13, best val loss 1.7396
+=== B2 started 2026-12-25 02:13
+B2 epoch  1 | train loss 3.956 top1 0.487 IoU 0.846 | val loss 2.398 top1 0.650 mIoU 0.942 | 4.7 min | best | encoder frozen
+B2 epoch  2 | train loss 1.613 top1 0.894 IoU 0.898 | val loss 1.817 top1 0.782 mIoU 0.947 | 7.9 min | best
+B2 epoch  3 | train loss 1.202 top1 0.987 IoU 0.918 | val loss 1.764 top1 0.780 mIoU 0.950 | 8.1 min | best
+B2 epoch  4 | train loss 1.119 top1 0.995 IoU 0.924 | val loss 1.781 top1 0.797 mIoU 0.947 | 7.5 min
+B2 epoch  5 | train loss 1.076 top1 0.998 IoU 0.928 | val loss 1.761 top1 0.800 mIoU 0.953 | 7.4 min | best
+B2 epoch  6 | train loss 1.048 top1 0.998 IoU 0.933 | val loss 1.765 top1 0.813 mIoU 0.953 | 7.4 min
+B2 epoch  7 | train loss 1.029 top1 0.999 IoU 0.936 | val loss 1.751 top1 0.823 mIoU 0.953 | 8.7 min | best
+B2 epoch  8 | train loss 1.013 top1 0.999 IoU 0.939 | val loss 1.758 top1 0.817 mIoU 0.955 | 8.7 min
+B2 epoch  9 | train loss 1.002 top1 0.999 IoU 0.941 | val loss 1.742 top1 0.823 mIoU 0.955 | 8.0 min | best
+B2 epoch 10 | train loss 0.993 top1 0.999 IoU 0.943 | val loss 1.744 top1 0.820 mIoU 0.955 | 7.4 min
+B2 epoch 11 | train loss 0.989 top1 1.000 IoU 0.944 | val loss 1.746 top1 0.822 mIoU 0.955 | 7.4 min
+B2 epoch 12 | train loss 0.987 top1 0.999 IoU 0.945 | val loss 1.750 top1 0.817 mIoU 0.955 | 7.4 min
+=== B2 finished 2026-12-25 03:44, best val loss 1.7421
+=== A1 started 2026-12-25 03:44
+A1 epoch  1 | train loss 5.563 top1 0.047 IoU 0.444 | val loss 4.880 top1 0.095 mIoU 0.723 | 10.9 min | best
+A1 epoch  2 | train loss 4.164 top1 0.209 IoU 0.644 | val loss 3.978 top1 0.260 mIoU 0.814 | 9.1 min | best
+A1 epoch  3 | train loss 3.224 top1 0.418 IoU 0.723 | val loss 3.663 top1 0.342 mIoU 0.846 | 9.0 min | best
+A1 epoch  4 | train loss 2.555 top1 0.605 IoU 0.767 | val loss 3.302 top1 0.420 mIoU 0.852 | 9.1 min | best
+A1 epoch  5 | train loss 2.089 top1 0.755 IoU 0.797 | val loss 2.898 top1 0.530 mIoU 0.885 | 9.2 min | best
+A1 epoch  6 | train loss 1.766 top1 0.860 IoU 0.819 | val loss 2.766 top1 0.560 mIoU 0.898 | 9.0 min | best
+A1 epoch  7 | train loss 1.558 top1 0.920 IoU 0.835 | val loss 2.711 top1 0.558 mIoU 0.896 | 9.0 min | best
+A1 epoch  8 | train loss 1.429 top1 0.955 IoU 0.851 | val loss 2.720 top1 0.545 mIoU 0.897 | 9.0 min
+A1 epoch  9 | train loss 1.336 top1 0.973 IoU 0.863 | val loss 2.647 top1 0.565 mIoU 0.904 | 9.0 min | best
+A1 epoch 10 | train loss 1.275 top1 0.980 IoU 0.874 | val loss 2.622 top1 0.575 mIoU 0.914 | 9.0 min | best
+A1 epoch 11 | train loss 1.213 top1 0.990 IoU 0.885 | val loss 2.465 top1 0.622 mIoU 0.918 | 9.0 min | best
+A1 epoch 12 | train loss 1.178 top1 0.993 IoU 0.892 | val loss 2.476 top1 0.630 mIoU 0.914 | 11.3 min
+A1 epoch 13 | train loss 1.146 top1 0.995 IoU 0.899 | val loss 2.403 top1 0.650 mIoU 0.920 | 9.0 min | best
+A1 epoch 14 | train loss 1.112 top1 0.996 IoU 0.907 | val loss 2.397 top1 0.665 mIoU 0.915 | 10.2 min | best
+A1 epoch 15 | train loss 1.087 top1 0.998 IoU 0.912 | val loss 2.385 top1 0.660 mIoU 0.922 | 13.1 min | best
+A1 epoch 16 | train loss 1.069 top1 0.998 IoU 0.916 | val loss 2.368 top1 0.683 mIoU 0.921 | 12.8 min | best
+A1 epoch 17 | train loss 1.047 top1 0.999 IoU 0.923 | val loss 2.407 top1 0.657 mIoU 0.923 | 9.7 min
+A1 epoch 18 | train loss 1.028 top1 0.999 IoU 0.926 | val loss 2.349 top1 0.700 mIoU 0.922 | 9.1 min | best
+A1 epoch 19 | train loss 1.018 top1 0.999 IoU 0.929 | val loss 2.349 top1 0.682 mIoU 0.925 | 9.0 min
+A1 epoch 20 | train loss 1.004 top1 0.999 IoU 0.932 | val loss 2.347 top1 0.702 mIoU 0.926 | 9.0 min | best
+A1 epoch 21 | train loss 0.995 top1 1.000 IoU 0.935 | val loss 2.319 top1 0.715 mIoU 0.930 | 9.0 min | best
+A1 epoch 22 | train loss 0.990 top1 1.000 IoU 0.936 | val loss 2.351 top1 0.712 mIoU 0.927 | 9.0 min
+A1 epoch 23 | train loss 0.985 top1 0.999 IoU 0.937 | val loss 2.354 top1 0.708 mIoU 0.929 | 9.0 min
+A1 epoch 24 | train loss 0.983 top1 1.000 IoU 0.937 | val loss 2.337 top1 0.717 mIoU 0.930 | 9.0 min
+A1 epoch 25 | train loss 0.981 top1 1.000 IoU 0.938 | val loss 2.349 top1 0.710 mIoU 0.928 | 9.0 min
+=== A1 finished 2026-12-25 07:43, best val loss 2.3190
+=== A2 started 2026-12-25 07:43
+A2 epoch  1 | train loss 5.471 top1 0.050 IoU 0.478 | val loss 4.829 top1 0.075 mIoU 0.769 | 10.6 min | best
+A2 epoch  2 | train loss 4.113 top1 0.217 IoU 0.649 | val loss 4.003 top1 0.260 mIoU 0.822 | 9.6 min | best
+A2 epoch  3 | train loss 3.180 top1 0.428 IoU 0.727 | val loss 3.746 top1 0.343 mIoU 0.829 | 9.6 min | best
+A2 epoch  4 | train loss 2.515 top1 0.617 IoU 0.770 | val loss 3.263 top1 0.425 mIoU 0.867 | 9.6 min | best
+A2 epoch  5 | train loss 2.055 top1 0.766 IoU 0.799 | val loss 2.894 top1 0.522 mIoU 0.885 | 9.6 min | best
+A2 epoch  6 | train loss 1.740 top1 0.866 IoU 0.822 | val loss 2.818 top1 0.557 mIoU 0.896 | 9.6 min | best
+A2 epoch  7 | train loss 1.539 top1 0.925 IoU 0.839 | val loss 2.781 top1 0.557 mIoU 0.897 | 9.6 min | best
+A2 epoch  8 | train loss 1.421 top1 0.955 IoU 0.853 | val loss 2.651 top1 0.565 mIoU 0.906 | 9.6 min | best
+A2 epoch  9 | train loss 1.328 top1 0.973 IoU 0.865 | val loss 2.577 top1 0.597 mIoU 0.910 | 9.6 min | best
+A2 epoch 10 | train loss 1.264 top1 0.983 IoU 0.877 | val loss 2.525 top1 0.612 mIoU 0.907 | 9.6 min | best
+A2 epoch 11 | train loss 1.210 top1 0.989 IoU 0.886 | val loss 2.456 top1 0.632 mIoU 0.916 | 9.6 min | best
+A2 epoch 12 | train loss 1.172 top1 0.993 IoU 0.894 | val loss 2.430 top1 0.652 mIoU 0.918 | 9.6 min | best
+A2 epoch 13 | train loss 1.143 top1 0.994 IoU 0.900 | val loss 2.395 top1 0.647 mIoU 0.924 | 9.6 min | best
+A2 epoch 14 | train loss 1.110 top1 0.997 IoU 0.908 | val loss 2.390 top1 0.673 mIoU 0.917 | 9.6 min | best
+A2 epoch 15 | train loss 1.082 top1 0.998 IoU 0.914 | val loss 2.353 top1 0.692 mIoU 0.919 | 9.6 min | best
+A2 epoch 16 | train loss 1.067 top1 0.999 IoU 0.917 | val loss 2.373 top1 0.667 mIoU 0.923 | 9.6 min
+A2 epoch 17 | train loss 1.045 top1 0.999 IoU 0.923 | val loss 2.373 top1 0.687 mIoU 0.927 | 9.6 min
+A2 epoch 18 | train loss 1.028 top1 0.999 IoU 0.927 | val loss 2.345 top1 0.687 mIoU 0.924 | 9.6 min | best
+A2 epoch 19 | train loss 1.015 top1 0.999 IoU 0.930 | val loss 2.332 top1 0.712 mIoU 0.928 | 9.6 min | best
+A2 epoch 20 | train loss 1.004 top1 0.999 IoU 0.932 | val loss 2.339 top1 0.703 mIoU 0.930 | 9.6 min
+A2 epoch 21 | train loss 0.995 top1 0.999 IoU 0.935 | val loss 2.318 top1 0.722 mIoU 0.929 | 9.6 min | best
+A2 epoch 22 | train loss 0.989 top1 0.999 IoU 0.936 | val loss 2.349 top1 0.722 mIoU 0.930 | 9.6 min
+A2 epoch 23 | train loss 0.984 top1 0.999 IoU 0.937 | val loss 2.339 top1 0.727 mIoU 0.929 | 9.6 min
+A2 epoch 24 | train loss 0.981 top1 1.000 IoU 0.938 | val loss 2.327 top1 0.727 mIoU 0.931 | 9.6 min
+A2 epoch 25 | train loss 0.980 top1 1.000 IoU 0.938 | val loss 2.337 top1 0.722 mIoU 0.930 | 9.6 min
+=== A2 finished 2026-12-25 11:44, best val loss 2.3181
+=== building 448 cache 2026-12-25 11:47
+=== B2_448 started 2026-12-25 11:48
+B2_448 epoch  1 | train loss 4.098 top1 0.470 IoU 0.846 | val loss 2.429 top1 0.637 mIoU 0.939 | 6.2 min | best | encoder frozen
+B2_448 epoch  2 | train loss 1.619 top1 0.895 IoU 0.896 | val loss 1.774 top1 0.795 mIoU 0.946 | 9.7 min | best
+B2_448 epoch  3 | train loss 1.198 top1 0.988 IoU 0.917 | val loss 1.746 top1 0.802 mIoU 0.949 | 9.7 min | best
+B2_448 epoch  4 | train loss 1.114 top1 0.996 IoU 0.924 | val loss 1.736 top1 0.802 mIoU 0.951 | 9.7 min | best
+B2_448 epoch  5 | train loss 1.068 top1 0.998 IoU 0.929 | val loss 1.731 top1 0.818 mIoU 0.952 | 9.7 min | best
+B2_448 epoch  6 | train loss 1.043 top1 0.999 IoU 0.933 | val loss 1.744 top1 0.817 mIoU 0.953 | 9.7 min
+B2_448 epoch  7 | train loss 1.024 top1 0.999 IoU 0.937 | val loss 1.733 top1 0.827 mIoU 0.954 | 9.7 min
+B2_448 epoch  8 | train loss 1.008 top1 0.999 IoU 0.940 | val loss 1.732 top1 0.830 mIoU 0.954 | 9.8 min
+=== B2_448 finished 2026-12-25 13:03, best val loss 1.7313
+=== B1_clahe started 2026-12-25 13:18
+B1_clahe epoch  1 | train loss 4.146 top1 0.454 IoU 0.830 | val loss 2.447 top1 0.615 mIoU 0.947 | 4.2 min | best | encoder frozen
+B1_clahe epoch  2 | train loss 1.630 top1 0.891 IoU 0.898 | val loss 1.869 top1 0.772 mIoU 0.949 | 6.6 min | best
+B1_clahe epoch  3 | train loss 1.211 top1 0.987 IoU 0.916 | val loss 1.824 top1 0.765 mIoU 0.945 | 6.6 min | best
+B1_clahe epoch  4 | train loss 1.125 top1 0.995 IoU 0.923 | val loss 1.833 top1 0.780 mIoU 0.949 | 6.6 min
+B1_clahe epoch  5 | train loss 1.080 top1 0.998 IoU 0.928 | val loss 1.825 top1 0.788 mIoU 0.952 | 6.6 min
+B1_clahe epoch  6 | train loss 1.052 top1 0.999 IoU 0.932 | val loss 1.856 top1 0.782 mIoU 0.954 | 6.8 min
+=== B1_clahe finished 2026-12-25 14:08
