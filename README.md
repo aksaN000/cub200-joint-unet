@@ -33,7 +33,7 @@ Official CUB test split, 5,794 photos, masks scored at the original photo size. 
 
 | Path | What it holds |
 |---|---|
-| `project.ipynb` | The whole project, sections 1 to 13: data, preprocessing, models, training, evaluation, results, bonus tasks, live demo. Its first cell maps every guideline requirement to a section. |
+| `project.ipynb` | The whole project, sections 1 to 13: data, preprocessing, models, training, evaluation, results, bonus tasks, live demo. Its first cell maps every project task to a section. |
 | `experiments.ipynb` | The longer bonus runs (encoders, seeds, ablations, optimisers, BiFPN), trained on a rented RTX 5090. It runs the project notebook's own code and appends one row per run to `results/experiments/runs.csv`. |
 | `results/` | Metrics tables, per-epoch histories, per-photo test outputs (`results/test/*.npz`), the training log and the figures. |
 | `checkpoints/` | Trained weights (not in git; see below). |
@@ -61,7 +61,7 @@ The first cell of `project.ipynb` sets `TRAIN = False`. In that mode every model
 huggingface-cli download aksaN000/cub200-joint-unet --include "checkpoints/*" --local-dir .
 ```
 
-**Demo.** Section 13 of the notebook: set `DEMO_MODEL` to `"A1"`, `"A2"`, `"B1"` or `"B2"`, put image paths or test indices in `DEMO_IMAGES`, and run the cell. Each image is shown in the guideline's format: the original image, the image with the true mask, the image with the predicted mask, and the original class, predicted class and IoU. Section 13.2 checks that the machine reproduces the saved test results.
+**Demo.** Section 13 of the notebook: set `DEMO_MODEL` to `"A1"`, `"A2"`, `"B1"` or `"B2"`, put image paths or test indices in `DEMO_IMAGES`, and run the cell. Each image is shown as three panels: the original image, the image with the true mask, the image with the predicted mask, and the original class, predicted class and IoU. Section 13.2 checks that the machine reproduces the saved test results.
 
 ## Limitations
 
