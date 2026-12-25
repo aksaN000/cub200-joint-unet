@@ -26,8 +26,8 @@ Official CUB test split, 5,794 photos, masks scored at the original photo size. 
 - ImageNet pretraining is worth about ten points of top-1.
 - Bonus 1 (seven encoders): a ViT-S/16 encoder reaches 0.881 +/- 0.003 test top-1 over three seeds, ConvNeXt-T 0.853 +/- 0.004, ResNet-50 (B2) 0.819 +/- 0.008. Both winners were pretrained on ImageNet-21k, the others on ImageNet-1k.
 - Bonus 2 (four optimisers, five learning rates from 1e-4 to 1e-2): Adam, RMSprop and AdamW tie at their best (validation top-1 0.793, 0.788, 0.783); SGD needs larger rates (0.742 at 1e-2), and RMSprop diverges at 1e-2.
-- Bonus 3 (EfficientDet's BiFPN as the U-Net decoder): better masks with fewer parameters (mIoU 0.928 to 0.941 from scratch, 0.952 to 0.957 pretrained; 21.5 M instead of 31.5 M parameters from scratch), while top-1 stays within the seed spread.
-- Ablations: training the two tasks together gives no measurable gain to either task; fine-tuning the encoder is worth about 5 points over freezing it.
+- Bonus 3 (EfficientDet's BiFPN as the U-Net decoder): better masks with fewer parameters (mIoU 0.928 to 0.941 from scratch, 0.952 to 0.957 pretrained; 21.5 M instead of 31.4 M parameters from scratch), while top-1 stays within the seed spread.
+- Ablations: training the two tasks together gives no measurable gain to either task; fine-tuning the encoder is worth 4.4 points of top-1 over freezing it.
 
 ## Files
 
@@ -67,7 +67,7 @@ huggingface-cli download aksaN000/cub200-joint-unet --include "checkpoints/*" --
 
 - The scratch and pretrained models differ in input size (256 against 384 px) as well as in pretraining.
 - Each main model was trained once; B2's three seeds span 0.813 to 0.828 top-1.
-- CUB overlaps ImageNet: Picek et al. (WACV 2022) count 43 of the 5,794 test photos (0.75%). This can only affect the pretrained models.
+- CUB overlaps ImageNet: Picek et al. (WACV 2022) count 43 of the 5,794 test photos (0.74%). This can only affect the pretrained models.
 - At least 4% of CUB's labels are wrong (Van Horn et al., CVPR 2015).
 
 ## Licence
